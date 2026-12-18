@@ -25,7 +25,7 @@ need additional help from the community.
    to configure everything to work via Internet)
 4. Run `docker compose up` or `docker compose up -d`
 
-The exporter is running on port 8086, Prometheus on port 9090 and Grafana on port 3000.
+By default the exporter listens on all interfaces on port 8086, Prometheus on port 9090 and Grafana on port 3000. Set the optional `TAPO_LISTEN_ADDR` environment variable to change the listen address and/or port (e.g. `9000`, `127.0.0.1:9000`, `:9000`, `[::1]:9000`, or a bare host like `127.0.0.1` or `::1` to bind it with the default port). Invalid values make the exporter exit with an error. Note: when running in Docker or docker compose, the address refers to the container's own network — bind a container-reachable address (e.g. `:8086`) and update the `ports:` mapping and the Prometheus scrape target to match.
 
 ## Installation without Prometheus and Grafana via docker-compose
 
@@ -101,7 +101,7 @@ services:
 `docker run -d --name go_tapo_exporter -v ./config.json:/app/config.json:ro -p 8086:8086 -e TAPO_EMAIL=CHANGE_ME -e TAPO_PASSWORD=CHANGE_ME -e TAPO_CONFIG_LOCATION=/app/config.json tess1o/go-tapo-exporter:latest`
 
 Go to Grafana (http://localhost:3000, admin/admin), configure `Prometheus` datasource (url should
-be http://prometheus:9000).
+be http://prometheus:9090).
 In Grafana import dashboard `21982` and selected the `Prometheus` datasource:
 
 ![import_dashboard.png](img/import_dashboard.png)
