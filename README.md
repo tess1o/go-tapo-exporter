@@ -101,7 +101,7 @@ services:
 `docker run -d --name go_tapo_exporter -v ./config.json:/app/config.json:ro -p 8086:8086 -e TAPO_EMAIL=CHANGE_ME -e TAPO_PASSWORD=CHANGE_ME -e TAPO_CONFIG_LOCATION=/app/config.json tess1o/go-tapo-exporter:latest`
 
 Go to Grafana (http://localhost:3000, admin/admin), configure `Prometheus` datasource (url should
-be http://prometheus:9000).
+be http://prometheus:9090).
 In Grafana import dashboard `21982` and selected the `Prometheus` datasource:
 
 ![import_dashboard.png](img/import_dashboard.png)

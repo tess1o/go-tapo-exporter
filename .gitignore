@@ -1,4 +1,5 @@
 /docker-compose/.env
+/go-tapo-exporter
 /go-tapo-exporter.iml
 /.idea/misc.xml
 /.idea/modules.xml

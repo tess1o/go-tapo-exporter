@@ -33,7 +33,7 @@ func main() {
 	}
 
 	if username == "" || password == "" || configLocation == "" {
-		slog.Error("TAPO_USERNAME, TAPO_PASSWORD and TAPO_CONFIG_LOCATION must be set")
+		slog.Error("TAPO_EMAIL, TAPO_PASSWORD and TAPO_CONFIG_LOCATION must be set")
 		os.Exit(1)
 	}
 
