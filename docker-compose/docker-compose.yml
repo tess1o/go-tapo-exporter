@@ -31,6 +31,7 @@ services:
       - TAPO_EMAIL=CHANGE_ME
       - TAPO_PASSWORD=CHANGE_ME
       - TAPO_CONFIG_LOCATION=/app/config.json
+      - "TAPO_LISTEN_ADDR=${TAPO_LISTEN_ADDR:-:8086}"
     networks:
       - tapo
 

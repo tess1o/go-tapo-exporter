@@ -25,7 +25,7 @@ need additional help from the community.
    to configure everything to work via Internet)
 4. Run `docker compose up` or `docker compose up -d`
 
-The exporter is running on port 8086, Prometheus on port 9090 and Grafana on port 3000.
+By default the exporter listens on all interfaces on port 8086, Prometheus on port 9090 and Grafana on port 3000. Set the optional `TAPO_LISTEN_ADDR` environment variable to change the listen address and/or port (e.g. `9000`, `127.0.0.1:9000`, `:9000`, `[::1]:9000`, or a bare host like `127.0.0.1` or `::1` to bind it with the default port). Invalid values make the exporter exit with an error. Note: when running in Docker or docker compose, the address refers to the container's own network — bind a container-reachable address (e.g. `:8086`) and update the `ports:` mapping and the Prometheus scrape target to match.
 
 ## Installation without Prometheus and Grafana via docker-compose
 
